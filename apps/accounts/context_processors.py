@@ -13,6 +13,8 @@ def _nav_section(request) -> str:
         return "sessions"
     if namespace == "students":
         return "students"
+    if namespace == "accounts":
+        return "account"
     if namespace == "classes":
         return "sessions" if name.startswith("session") else "classes"
     return ""

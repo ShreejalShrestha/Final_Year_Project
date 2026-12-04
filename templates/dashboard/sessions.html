@@ -14,8 +14,8 @@
   </div>
 </header>
 
-<dl class="stats" aria-label="Session summary">
-  <div class="stat{% if totals.active %} stat--live{% endif %}">
+<dl class="stats stats--4" aria-label="Session summary">
+  <div class="stat">
     <dt class="stat__label">{% include "includes/icon.html" with name="radio" class="icon--sm" %}Active</dt>
     <dd class="stat__value">{{ totals.active }}</dd>
     <dd class="stat__hint">Recording attendance now</dd>

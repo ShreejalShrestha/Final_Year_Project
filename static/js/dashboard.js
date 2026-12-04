@@ -122,14 +122,14 @@
       const label =
         `#${t.track_id} ` + (known ? t.student_name : "Unknown") +
         (t.attendance_status === "present" ? " ✓" : "");
-      tag(label, x1 * sx, Math.max(y1 * sy - 4, 16), "#0b0d1f", colour);
+      tag(label, x1 * sx, Math.max(y1 * sy - 4, 16), "#0F172A", colour);
       tag(
         (t.indicator_is_event ? "! " : "") +
           (INDICATOR_LABELS[t.indicator] || (t.indicator || "uncertain").replace(/_/g, " ")),
         x1 * sx,
         y2 * sy + 18,
         "#fff",
-        "rgba(11, 13, 31, 0.75)"
+        "rgba(17, 24, 39, 0.8)"
       );
     });
   }
