@@ -69,13 +69,14 @@ def set_attendance_manually(
 
 
 def attendance_percentage(student: Student, course_class=None) -> float:
-    qs = Attendance.objects.filter(student=student)
+    """Percentage present across completed sessions in the requested scope."""
     sessions = ClassSession.objects.filter(status=ClassSession.Status.CLOSED)
     if course_class is not None:
-        qs = qs.filter(session__course_class=course_class)
         sessions = sessions.filter(course_class=course_class)
     total = sessions.count()
     if not total:
         return 0.0
-    present = qs.filter(status=Attendance.Status.PRESENT).count()
+    present = Attendance.objects.filter(
+        student=student, session__in=sessions, status=Attendance.Status.PRESENT
+    ).count()
     return round(100.0 * present / total, 1)
